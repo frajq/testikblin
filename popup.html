@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>📋 Парсинг контрактов</h2>
+      <div class="status" id="status">Готов к работе</div>
+    </div>
+
+    <!-- Фильтры поиска -->
+    <div class="section">
+      <h4>🔍 Фильтры поиска</h4>
+      <div class="filters">
+        <input type="text" id="searchQuery" placeholder="Номер контракта или ключевые слова">
+        <input type="text" id="customerName" placeholder="Заказчик">
+        <input type="text" id="supplierInn" placeholder="ИНН поставщика">
+        <button id="applyFilters">Применить фильтры</button>
+      </div>
+    </div>
+
+    <!-- Результаты парсинга -->
+    <div class="section">
+      <h4>📊 Результаты парсинга</h4>
+      <div class="stats">
+        <span>Найдено контрактов: <strong id="contractsCount">0</strong></span>
+        <button id="startParsing" class="btn-primary">🔄 Начать парсинг</button>
+      </div>
+    </div>
+
+    <!-- Данные контракта -->
+    <div class="section contract-section">
+      <h4>📄 Реквизиты контракта</h4>
+      <div id="contractDetails" class="data-container">
+        <div class="empty-state">Данные не загружены</div>
+      </div>
+    </div>
+
+    <!-- Информация о поставщике -->
+    <div class="section supplier-section">
+      <h4>🏢 Поставщик</h4>
+      <div id="supplierInfo" class="data-container">
+        <div class="empty-state">Данные не загружены</div>
+      </div>
+    </div>
+
+    <!-- Позиции КТРУ -->
+    <div class="section ktru-section">
+      <h4>📦 Позиции КТРУ</h4>
+      <div id="ktruList" class="data-container">
+        <div class="empty-state">Данные не загружены</div>
+      </div>
+    </div>
+
+    <!-- Файлы -->
+    <div class="section files-section">
+      <h4>📎 Прикрепленные файлы</h4>
+      <div id="filesList" class="data-container">
+        <div class="empty-state">Данные не загружены</div>
+      </div>
+    </div>
+
+    <!-- Управление -->
+    <div class="actions">
+      <button id="exportExcel" class="btn-secondary">📊 Экспорт в Excel</button>
+      <button id="downloadFiles" class="btn-secondary">📥 Скачать файлы</button>
+      <button id="clearData" class="btn-danger">🗑️ Очистить данные</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

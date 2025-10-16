@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Парсинг контрактов Госзакупки",
+  "version": "1.0",
+  "description": "Парсинг контрактов с zakupki.gov.ru",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://v2test.gosplan.info/*",
+    "https://zakupki.gov.ru/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Парсинг контрактов"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://zakupki.gov.ru/epz/order/extendedsearch/results.html*",
+        "https://zakupki.gov.ru/epz/order/notice/ea44/view/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
